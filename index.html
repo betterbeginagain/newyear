@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, Dilantha • 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Romantic Serif & Soft Sans-Serif Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky-top: #07131a;
+            --sky-mid: #0d2329;
+            --sky-horizon: #1e3b36;
+            --gold-glow: #ffd580;
+            --amber-glow: #f59e0b;
+            --ivory: #fdfbf7;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--sky-top);
+            color: var(--ivory);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-serif-romantic {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Fixed atmospheric canvas behind content */
+        #skyCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            cursor: pointer;
+            display: block;
+        }
+
+        /* Foreground interactive overlay */
+        .content-layer {
+            position: relative;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .interactive-el {
+            pointer-events: auto;
+        }
+
+        /* Soft glowing glassmorphic card for the letter */
+        .letter-card {
+            background: linear-gradient(145deg, rgba(16, 38, 35, 0.62) 0%, rgba(10, 25, 29, 0.75) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 213, 128, 0.22);
+            box-shadow:
+                0 25px 60px -15px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(245, 158, 11, 0.08),
+                inset 0 1px 0 rgba(255, 235, 190, 0.15);
+        }
+
+        /* Glowing primary button */
+        .btn-lantern {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(217, 119, 6, 0.35) 100%);
+            border: 1px solid rgba(255, 213, 128, 0.55);
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.25), inset 0 0 15px rgba(255, 213, 128, 0.15);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-lantern:hover {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.4) 0%, rgba(217, 119, 6, 0.5) 100%);
+            border-color: rgba(255, 228, 168, 0.9);
+            box-shadow: 0 0 38px rgba(255, 190, 80, 0.45), inset 0 0 20px rgba(255, 228, 168, 0.25);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .btn-lantern:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Text soft glow */
+        .text-glow {
+            text-shadow: 0 2px 24px rgba(255, 213, 128, 0.35), 0 0 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Gentle float animation for scroll cue */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+        .animate-float {
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        /* Wish toast fade */
+        .wish-toast {
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Audio pulse when active */
+        @keyframes softPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 213, 128, 0.3); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 213, 128, 0); }
+        }
+        .audio-active {
+            animation: softPulse 2.8s infinite;
+            border-color: rgba(255, 213, 128, 0.7) !important;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07131a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 213, 128, 0.25);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 213, 128, 0.45);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Interactive HTML5 Canvas -->
+    <canvas id="skyCanvas" aria-label="Interactive starry night sky over green lawns with floating lanterns and hot air balloons"></canvas>
+
+    <!-- Floating Ambient Audio Toggle -->
+    <button
+        id="audioToggle"
+        class="interactive-el fixed top-5 right-5 z-50 flex items-center gap-2 px-3.5 py-2 rounded-full bg-emerald-950/50 backdrop-blur-md border border-amber-200/25 text-amber-100/85 hover:text-amber-100 hover:bg-emerald-900/60 transition-all text-xs tracking-wider uppercase shadow-lg"
+        aria-label="Toggle gentle ambient night meadow soundscape"
+        title="Toggle gentle night audio"
+    >
+        <!-- Sound Off Icon -->
+        <svg id="iconMuted" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+        </svg>
+        <!-- Sound On Icon -->
+        <svg id="iconSound" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+        </svg>
+        <span id="audioLabel" class="hidden sm:inline">Sound Off</span>
+    </button>
+
+    <!-- Gentle Wish Toast Indicator (appears briefly when a lantern is released) -->
+    <div id="wishToast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 translate-y-4 wish-toast">
+        <div class="px-5 py-2.5 rounded-full bg-emerald-950/70 backdrop-blur-md border border-amber-200/35 shadow-[0_0_25px_rgba(255,200,100,0.2)] flex items-center gap-2.5 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#ffd580]"></span>
+            <span id="wishToastText" class="font-serif-romantic italic text-lg sm:text-xl text-amber-100 tracking-wide"></span>
+        </div>
+    </div>
+
+    <!-- Main Content Layer -->
+    <main class="content-layer">
+
+        <!-- 1. HERO OPENING -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-6 text-center relative">
+            <div class="max-w-3xl mx-auto -mt-12 sm:-mt-16">
+                <!-- Subtle date / eyebrow -->
+                <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-amber-200/80 mb-5 font-light">
+                    Twilight Meadow &bull; 2027
+                </p>
+
+                <!-- Main Romantic Heading -->
+                <h1 class="font-serif-romantic text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-medium text-amber-50 text-glow leading-[1.08] tracking-tight mb-6">
+                    Happy New Year,<br>
+                    <span class="italic text-amber-200">Dilantha</span>
+                </h1>
+
+                <!-- Soft Subtitle -->
+                <p class="text-base sm:text-lg md:text-xl text-emerald-50/85 font-light max-w-xl mx-auto leading-relaxed mb-10">
+                    Here&rsquo;s to 2027&mdash;and every quiet moment ahead.
+                </p>
+
+                <!-- Interactive Release Lantern Button -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button
+                        id="releaseLanternBtn"
+                        class="interactive-el btn-lantern px-8 py-3.5 rounded-full text-amber-50 font-light tracking-widest uppercase text-xs sm:text-sm flex items-center gap-3 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4 text-amber-200" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C9.5 2 7 4.5 7 8c0 2.8 1.4 5.6 2.5 7.2.4.5 1 .8 1.6.8h1.8c.6 0 1.2-.3 1.6-.8C15.6 13.6 17 10.8 17 8c0-3.5-2.5-6-5-6zm-1 16v2a1 1 0 002 0v-2h-2z"/>
+                        </svg>
+                        <span>Release a Lantern</span>
+                    </button>
+                </div>
+
+                <!-- Subtle tap-the-sky hint -->
+                <p class="mt-5 text-[11px] sm:text-xs text-amber-100/50 tracking-wider font-light">
+                    Tap anywhere in the night sky to send a wish floating upward
+                </p>
+            </div>
+
+            <!-- Gentle Scroll Cue -->
+            <a
+                href="#letter"
+                aria-label="Scroll to New Year letter"
+                class="interactive-el absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-amber-100/60 hover:text-amber-100/95 transition-colors animate-float"
+            >
+                <span class="text-[10px] uppercase tracking-[0.28em] font-light">Read My Note</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+            </a>
+        </section>
+
+        <!-- 2. HEARTFELT NEW YEAR LETTER SECTION -->
+        <section id="letter" class="min-h-screen flex items-center justify-center px-5 sm:px-8 py-24 sm:py-32">
+            <article class="interactive-el reveal letter-card max-w-2xl w-full rounded-3xl p-8 sm:p-12 md:p-16 relative overflow-hidden">
+                <!-- Soft decorative corner glow inside card -->
+                <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-56 h-56 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
+
+                <!-- Small ornament -->
+                <div class="flex items-center justify-center gap-3 mb-8 opacity-75">
+                    <span class="h-px w-10 bg-gradient-to-r from-transparent to-amber-200/60"></span>
+                    <svg class="w-4 h-4 text-amber-200" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z"/>
+                    </svg>
+                    <span class="h-px w-10 bg-gradient-to-l from-transparent to-amber-200/60"></span>
+                </div>
+
+                <!-- Letter Content -->
+                <div class="font-serif-romantic text-xl sm:text-2xl md:text-[1.65rem] leading-[1.7] text-amber-50/95 space-y-6 font-normal">
+                    <p class="italic text-amber-200 text-2xl sm:text-3xl">Dear Dilantha,</p>
+
+                    <p>
+                        Looking back at our journey since December 2020, I&rsquo;m so grateful we are stepping into another year together.
+                    </p>
+
+                    <p>
+                        I know I hurt you with my words last year. Please believe me when I say I won&rsquo;t do that again this year. I truly hope we stay together for another year&mdash;and many more to come.
+                    </p>
+
+                    <p>
+                        Here is to softer words, warmer days, and all the green lawns and quiet skies waiting for us in 2027.
+                    </p>
+
+                    <div class="pt-6 text-right">
+                        <p class="text-emerald-100/80 text-lg sm:text-xl italic">Love always,</p>
+                        <p class="text-amber-200 text-3xl sm:text-4xl mt-1 tracking-wide">Chathuni</p>
+                    </div>
+                </div>
+
+                <!-- Quiet bottom button inside letter to send a lantern for the letter -->
+                <div class="mt-12 pt-8 border-t border-amber-200/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-emerald-100/60 tracking-wider font-light">
+                        Send a promise up with the lanterns
+                    </p>
+                    <button
+                        id="letterLanternBtn"
+                        class="btn-lantern px-6 py-2.5 rounded-full text-amber-100 text-xs uppercase tracking-[0.2em] cursor-pointer"
+                    >
+                        Make a Wish
+                    </button>
+                </div>
+            </article>
+        </section>
+
+        <!-- 3. QUIET FOOTER -->
+        <footer class="py-16 px-6 text-center relative">
+            <div class="max-w-xl mx-auto space-y-4">
+                <p class="font-serif-romantic text-lg sm:text-xl text-amber-100/85 tracking-wider">
+                    Since December 2020 &bull; Always Yours &bull; 2027
+                </p>
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-950/55 border border-amber-200/20 backdrop-blur-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#ffd580]"></span>
+                    <p class="text-xs text-amber-100/75 tracking-widest uppercase font-light">
+                        <span id="lanternCounter" class="text-amber-200 font-medium">0</span> Lanterns &amp; Wishes Released
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* -------------------------------------------------------------
+             * 1. CANVAS SETUP & RESPONSIVE STATE
+             * ------------------------------------------------------------- */
+            const canvas = document.getElementById('skyCanvas');
+            const ctx = canvas.getContext('2d');
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Mouse & scroll parallax state
+            const parallax = {
+                targetX: 0,
+                targetY: 0,
+                x: 0,
+                y: 0,
+                scrollRatio: 0
+            };
+
+            // Wishes / promises attached to released lanterns
+            const wishes = [
+                'More patience',
+                'Kind words',
+                'More laughter together',
+                'Standing by your side',
+                'Quiet evenings',
+                'Growing stronger together',
+                'Softer words',
+                'Warmer days ahead',
+                'Forever grateful for you',
+                'Green lawns & quiet skies'
+            ];
+            let wishIndex = 0;
+            let releasedCount = 0;
+            const counterEl = document.getElementById('lanternCounter');
+            const wishToast = document.getElementById('wishToast');
+            const wishToastText = document.getElementById('wishToastText');
+            let toastTimeout = null;
+
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                initGrass();
+            }
+
+            window.addEventListener('resize', resize);
+
+            window.addEventListener('mousemove', (e) => {
+                parallax.targetX = (e.clientX / width - 0.5) * 2;
+                parallax.targetY = (e.clientY / height - 0.5) * 2;
+            });
+
+            window.addEventListener('scroll', () => {
+                const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                parallax.scrollRatio = window.scrollY / maxScroll;
+            }, { passive: true });
+
+            /* -------------------------------------------------------------
+             * 2. ENTITIES: STARS, BALLOONS, LANTERNS, SPARKS, FIREFLIES, GRASS
+             * ------------------------------------------------------------- */
+            const stars = [];
+            const balloons = [];
+            const lanterns = [];
+            const sparks = [];
+            const floatingTexts = [];
+            const fireflies = [];
+            const grassBlades = [];
+
+            function initStars() {
+                stars.length = 0;
+                const count = Math.floor((width * height) / 9000);
+                for (let i = 0; i < Math.max(70, Math.min(180, count)); i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * (height * 0.72),
+                        r: Math.random() * 1.4 + 0.3,
+                        baseAlpha: Math.random() * 0.65 + 0.25,
+                        twinkleSpeed: Math.random() * 0.02 + 0.008,
+                        phase: Math.random() * Math.PI * 2,
+                        depth: Math.random() * 0.4 + 0.1
+                    });
+                }
+            }
+
+            function createBalloon(randomY = true) {
+                const palettes = [
+                    { main: '#c87d55', stripe: '#f4d19b', dark: '#8f4f32' },
+                    { main: '#b85c5c', stripe: '#f8e1c4', dark: '#7c3737' },
+                    { main: '#d49a56', stripe: '#fff0d4', dark: '#94622b' },
+                    { main: '#5e8b7e', stripe: '#f5d7a1', dark: '#37594f' }
+                ];
+                const pal = palettes[Math.floor(Math.random() * palettes.length)];
+                const size = Math.random() * 20 + 26;
+                return {
+                    x: Math.random() * (width + 120) - 60,
+                    y: randomY ? Math.random() * height * 0.62 + 40 : height * 0.85 + size,
+                    size,
+                    vy: -(Math.random() * 0.16 + 0.09),
+                    vx: (Math.random() - 0.5) * 0.18,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    swaySpeed: Math.random() * 0.008 + 0.004,
+                    palette: pal,
+                    depth: Math.random() * 0.5 + 0.3,
+                    burnerPhase: Math.random() * Math.PI * 2
+                };
+            }
+
+            function initBalloons() {
+                balloons.length = 0;
+                const count = width < 640 ? 3 : 5;
+                for (let i = 0; i < count; i++) {
+                    balloons.push(createBalloon(true));
+                }
+            }
+
+            function createLantern(x, y, isUserReleased = false) {
+                const scale = isUserReleased ? (Math.random() * 0.35 + 1.05) : (Math.random() * 0.65 + 0.45);
+                return {
+                    x: x !== undefined ? x : Math.random() * width,
+                    y: y !== undefined ? y : Math.random() * height * 0.85,
+                    scale,
+                    vy: -(Math.random() * (isUserReleased ? 0.55 : 0.35) + (isUserReleased ? 0.7 : 0.25)),
+                    swayPhase: Math.random() * Math.PI * 2,
+                    swaySpeed: Math.random() * 0.015 + 0.008,
+                    swayAmp: Math.random() * 0.45 + 0.2,
+                    flickerPhase: Math.random() * Math.PI * 2,
+                    opacity: isUserReleased ? 0 : Math.random() * 0.4 + 0.6,
+                    targetOpacity: isUserReleased ? 1 : Math.random() * 0.35 + 0.65,
+                    isUserReleased,
+                    depth: isUserReleased ? 0.95 : scale * 0.6,
+                    sparkTimer: 0
+                };
+            }
+
+            function initLanterns() {
+                lanterns.length = 0;
+                const count = width < 640 ? 14 : 24;
+                for (let i = 0; i < count; i++) {
+                    lanterns.push(createLantern(
+                        Math.random() * width,
+                        Math.random() * height * 0.88,
+                        false
+                    ));
+                }
+            }
+
+            function initFireflies() {
+                fireflies.length = 0;
+                const count = width < 640 ? 22 : 38;
+                for (let i = 0; i < count; i++) {
+                    fireflies.push({
+                        x: Math.random() * width,
+                        y: height * 0.74 + Math.random() * height * 0.24,
+                        r: Math.random() * 1.8 + 1,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: (Math.random() - 0.5) * 0.2,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 0.03 + 0.015
+                    });
+                }
+            }
+
+            function initGrass() {
+                grassBlades.length = 0;
+                const count = Math.min(220, Math.floor(width / 6));
+                for (let i = 0; i < count; i++) {
+                    grassBlades.push({
+                        x: (i / count) * width + (Math.random() * 10 - 5),
+                        height: Math.random() * 34 + 18,
+                        lean: Math.random() * 10 - 5,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 0.018 + 0.01,
+                        color: Math.random() > 0.5 ? '#163d28' : '#1f5133'
+                    });
+                }
+            }
+
+            function spawnSpark(x, y) {
+                sparks.push({
+                    x: x + (Math.random() - 0.5) * 8,
+                    y: y + 6,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: Math.random() * 0.4 + 0.15,
+                    life: 1,
+                    decay: Math.random() * 0.018 + 0.012,
+                    r: Math.random() * 1.8 + 0.7
+                });
+            }
+
+            function showWishToast(text) {
+                wishToastText.textContent = `“${text}”`;
+                wishToast.classList.remove('opacity-0', 'translate-y-4');
+                wishToast.classList.add('opacity-100', 'translate-y-0');
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    wishToast.classList.remove('opacity-100', 'translate-y-0');
+                    wishToast.classList.add('opacity-0', 'translate-y-4');
+                }, 3200);
+            }
+
+            function launchUserLantern(clickX) {
+                const startX = clickX !== undefined ? clickX : (width * 0.25 + Math.random() * width * 0.5);
+                const startY = height * 0.86;
+                const lantern = createLantern(startX, startY, true);
+                lanterns.push(lantern);
+
+                // Burst of warm sparks on launch
+                for (let i = 0; i < 12; i++) {
+                    spawnSpark(startX, startY);
+                }
+
+                const wish = wishes[wishIndex % wishes.length];
+                wishIndex++;
+                releasedCount++;
+                counterEl.textContent = releasedCount;
+
+                // Floating text near the lantern
+                floatingTexts.push({
+                    x: Math.max(80, Math.min(width - 80, startX)),
+                    y: startY - 28,
+                    text: wish,
+                    life: 1,
+                    vy: -0.65
+                });
+
+                showWishToast(wish);
+
+                // Keep lantern array healthy
+                if (lanterns.length > 65) {
+                    const idx = lanterns.findIndex(l => !l.isUserReleased);
+                    if (idx !== -1) lanterns.splice(idx, 1);
+                }
+
+                // Soft chime if audio is enabled
+                if (isAudioOn) playSoftChime();
+            }
+
+            /* -------------------------------------------------------------
+             * 3. DRAWING HELPERS
+             * ------------------------------------------------------------- */
+            function drawSkyAndHorizon() {
+                const grad = ctx.createLinearGradient(0, 0, 0, height);
+                grad.addColorStop(0, '#051017');
+                grad.addColorStop(0.38, '#0c222a');
+                grad.addColorStop(0.68, '#173835');
+                grad.addColorStop(0.84, '#2b4a3d');
+                grad.addColorStop(1, '#10291e');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, width, height);
+
+                // Soft warm golden-amber horizon glow
+                const glowGrad = ctx.createRadialGradient(
+                    width * 0.5, height * 0.82, width * 0.05,
+                    width * 0.5, height * 0.82, width * 0.65
+                );
+                glowGrad.addColorStop(0, 'rgba(245, 178, 86, 0.22)');
+                glowGrad.addColorStop(0.45, 'rgba(217, 138, 60, 0.09)');
+                glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = glowGrad;
+                ctx.fillRect(0, 0, width, height);
+            }
+
+            function drawStars(time) {
+                for (const s of stars) {
+                    const px = s.x - parallax.x * 12 * s.depth;
+                    const py = s.y - parallax.y * 8 * s.depth - parallax.scrollRatio * 40 * s.depth;
+                    const twinkle = Math.sin(time * s.twinkleSpeed + s.phase) * 0.35 + 0.65;
+                    ctx.beginPath();
+                    ctx.arc(px, py, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 244, 220, ${s.baseAlpha * twinkle})`;
+                    ctx.fill();
+                }
+            }
+
+            function drawBalloon(b, time) {
+                const px = b.x - parallax.x * 20 * b.depth;
+                const py = b.y - parallax.y * 12 * b.depth - parallax.scrollRatio * 65 * b.depth;
+                const s = b.size;
+                const burner = Math.sin(time * 0.08 + b.burnerPhase) * 0.25 + 0.75;
+
+                ctx.save();
+                ctx.translate(px, py);
+
+                // Ambient warm glow around balloon
+                const glow = ctx.createRadialGradient(0, s * 0.1, s * 0.1, 0, s * 0.1, s * 2.2);
+                glow.addColorStop(0, `rgba(255, 200, 110, ${0.24 * burner})`);
+                glow.addColorStop(1, 'rgba(255, 170, 60, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(0, s * 0.1, s * 2.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Ropes connecting basket
+                ctx.strokeStyle = 'rgba(220, 195, 160, 0.55)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(-s * 0.22, s * 0.72);
+                ctx.lineTo(-s * 0.15, s * 1.12);
+                ctx.moveTo(s * 0.22, s * 0.72);
+                ctx.lineTo(s * 0.15, s * 1.12);
+                ctx.stroke();
+
+                // Basket
+                ctx.fillStyle = '#4a3222';
+                ctx.strokeStyle = '#805a3e';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.roundRect(-s * 0.19, s * 1.12, s * 0.38, s * 0.28, 3);
+                ctx.fill();
+                ctx.stroke();
+
+                // Warm burner flame glow
+                const flameGrad = ctx.createRadialGradient(0, s * 0.92, 1, 0, s * 0.92, s * 0.28);
+                flameGrad.addColorStop(0, `rgba(255, 240, 175, ${0.95 * burner})`);
+                flameGrad.addColorStop(1, 'rgba(255, 140, 40, 0)');
+                ctx.fillStyle = flameGrad;
+                ctx.beginPath();
+                ctx.arc(0, s * 0.92, s * 0.28, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Balloon envelope silhouette
+                ctx.beginPath();
+                ctx.moveTo(0, -s);
+                ctx.bezierCurveTo(s * 0.98, -s, s * 0.95, s * 0.2, s * 0.26, s * 0.74);
+                ctx.lineTo(-s * 0.26, s * 0.74);
+                ctx.bezierCurveTo(-s * 0.95, s * 0.2, -s * 0.98, -s, 0, -s);
+                ctx.closePath();
+
+                const envGrad = ctx.createLinearGradient(-s * 0.7, -s, s * 0.7, s * 0.7);
+                envGrad.addColorStop(0, b.palette.main);
+                envGrad.addColorStop(0.5, b.palette.stripe);
+                envGrad.addColorStop(1, b.palette.dark);
+                ctx.fillStyle = envGrad;
+                ctx.fill();
+
+                // Subtle vertical stripe detail
+                ctx.beginPath();
+                ctx.moveTo(0, -s);
+                ctx.bezierCurveTo(s * 0.38, -s * 0.85, s * 0.35, s * 0.2, s * 0.1, s * 0.74);
+                ctx.lineTo(-s * 0.1, s * 0.74);
+                ctx.bezierCurveTo(-s * 0.35, s * 0.2, -s * 0.38, -s * 0.85, 0, -s);
+                ctx.fillStyle = 'rgba(255, 232, 185, 0.28)';
+                ctx.fill();
+
+                // Inner warm rim glow at bottom of envelope
+                const bottomRim = ctx.createRadialGradient(0, s * 0.72, 2, 0, s * 0.55, s * 0.6);
+                bottomRim.addColorStop(0, `rgba(255, 220, 140, ${0.55 * burner})`);
+                bottomRim.addColorStop(1, 'rgba(255, 180, 70, 0)');
+                ctx.fillStyle = bottomRim;
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function drawLantern(l, time) {
+                const px = l.x - parallax.x * 26 * l.depth;
+                const py = l.y - parallax.y * 16 * l.depth - parallax.scrollRatio * 90 * l.depth;
+                const flicker = Math.sin(time * 0.09 + l.flickerPhase) * 0.15 + 0.85;
+                const s = 14 * l.scale;
+
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.globalAlpha = l.opacity;
+
+                // Soft outer golden halo
+                const halo = ctx.createRadialGradient(0, 0, s * 0.15, 0, 0, s * 2.8);
+                halo.addColorStop(0, `rgba(255, 200, 100, ${0.38 * flicker})`);
+                halo.addColorStop(0.5, `rgba(245, 150, 50, ${0.12 * flicker})`);
+                halo.addColorStop(1, 'rgba(245, 150, 50, 0)');
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(0, 0, s * 2.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Lantern body (warm glowing paper)
+                ctx.beginPath();
+                ctx.moveTo(-s * 0.45, -s * 0.58);
+                ctx.quadraticCurveTo(0, -s * 0.72, s * 0.45, -s * 0.58);
+                ctx.lineTo(s * 0.34, s * 0.48);
+                ctx.quadraticCurveTo(0, s * 0.58, -s * 0.34, s * 0.48);
+                ctx.closePath();
+
+                const bodyGrad = ctx.createRadialGradient(0, s * 0.25, s * 0.08, 0, 0, s * 0.9);
+                bodyGrad.addColorStop(0, '#fff6d6');
+                bodyGrad.addColorStop(0.45, '#ffd070');
+                bodyGrad.addColorStop(1, '#d97724');
+                ctx.fillStyle = bodyGrad;
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function drawHillsAndLawn(time) {
+                const offsetX = parallax.x * 16;
+
+                // Distant gentle rolling hillside
+                ctx.beginPath();
+                ctx.moveTo(-40, height);
+                ctx.lineTo(-40, height * 0.80);
+                ctx.bezierCurveTo(
+                    width * 0.28 - offsetX * 0.4, height * 0.71,
+                    width * 0.65 - offsetX * 0.4, height * 0.86,
+                    width + 40, height * 0.75
+                );
+                ctx.lineTo(width + 40, height);
+                ctx.closePath();
+                const farHillGrad = ctx.createLinearGradient(0, height * 0.72, 0, height);
+                farHillGrad.addColorStop(0, '#123026');
+                farHillGrad.addColorStop(1, '#0a1f18');
+                ctx.fillStyle = farHillGrad;
+                ctx.fill();
+
+                // Midground lush green meadow slope
+                ctx.beginPath();
+                ctx.moveTo(-40, height);
+                ctx.lineTo(-40, height * 0.85);
+                ctx.bezierCurveTo(
+                    width * 0.32 - offsetX * 0.75, height * 0.92,
+                    width * 0.68 - offsetX * 0.75, height * 0.77,
+                    width + 40, height * 0.84
+                );
+                ctx.lineTo(width + 40, height);
+                ctx.closePath();
+                const midHillGrad = ctx.createLinearGradient(0, height * 0.78, 0, height);
+                midHillGrad.addColorStop(0, '#18422b');
+                midHillGrad.addColorStop(1, '#0d2618');
+                ctx.fillStyle = midHillGrad;
+                ctx.fill();
+
+                // Foreground rich dark-emerald lawn
+                ctx.beginPath();
+                ctx.moveTo(-40, height);
+                ctx.lineTo(-40, height * 0.90);
+                ctx.bezierCurveTo(
+                    width * 0.35 - offsetX, height * 0.84,
+                    width * 0.72 - offsetX, height * 0.94,
+                    width + 40, height * 0.88
+                );
+                ctx.lineTo(width + 40, height);
+                ctx.closePath();
+                const nearHillGrad = ctx.createLinearGradient(0, height * 0.85, 0, height);
+                nearHillGrad.addColorStop(0, '#1b4a2e');
+                nearHillGrad.addColorStop(1, '#091b11');
+                ctx.fillStyle = nearHillGrad;
+                ctx.fill();
+
+                // Subtle swaying blades of grass along the bottom edge
+                ctx.lineCap = 'round';
+                for (const g of grassBlades) {
+                    const sway = Math.sin(time * g.speed + g.phase) * 7 + g.lean;
+                    const baseY = height + 4;
+                    ctx.beginPath();
+                    ctx.moveTo(g.x, baseY);
+                    ctx.quadraticCurveTo(g.x + sway * 0.4, baseY - g.height * 0.5, g.x + sway, baseY - g.height);
+                    ctx.strokeStyle = g.color;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+            }
+
+            function drawFireflies(time) {
+                for (const f of fireflies) {
+                    f.x += f.vx;
+                    f.y += f.vy + Math.sin(time * 0.015 + f.phase) * 0.12;
+                    if (f.x < -10) f.x = width + 10;
+                    if (f.x > width + 10) f.x = -10;
+                    if (f.y < height * 0.72) f.vy = Math.abs(f.vy);
+                    if (f.y > height - 10) f.vy = -Math.abs(f.vy);
+
+                    const glowAlpha = (Math.sin(time * f.speed + f.phase) * 0.5 + 0.5) * 0.85;
+                    const rad = ctx.createRadialGradient(f.x, f.y, 0.2, f.x, f.y, f.r * 5);
+                    rad.addColorStop(0, `rgba(255, 232, 130, ${glowAlpha})`);
+                    rad.addColorStop(0.5, `rgba(180, 235, 110, ${glowAlpha * 0.35})`);
+                    rad.addColorStop(1, 'rgba(180, 235, 110, 0)');
+                    ctx.fillStyle = rad;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r * 5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            /* -------------------------------------------------------------
+             * 4. MAIN ANIMATION LOOP
+             * ------------------------------------------------------------- */
+            let frameTime = 0;
+
+            function animate() {
+                frameTime++;
+
+                // Smooth parallax easing
+                parallax.x += (parallax.targetX - parallax.x) * 0.04;
+                parallax.y += (parallax.targetY - parallax.y) * 0.04;
+
+                drawSkyAndHorizon();
+                drawStars(frameTime);
+
+                // Update & draw hot air balloons
+                for (let i = 0; i < balloons.length; i++) {
+                    const b = balloons[i];
+                    b.y += b.vy;
+                    b.x += b.vx + Math.sin(frameTime * b.swaySpeed + b.swayPhase) * 0.15;
+                    if (b.y < -b.size * 2.2) {
+                        balloons[i] = createBalloon(false);
+                    }
+                    drawBalloon(b, frameTime);
+                }
+
+                // Update & draw floating lanterns
+                for (let i = lanterns.length - 1; i >= 0; i--) {
+                    const l = lanterns[i];
+                    l.y += l.vy;
+                    l.x += Math.sin(frameTime * l.swaySpeed + l.swayPhase) * l.swayAmp;
+                    if (l.opacity < l.targetOpacity) {
+                        l.opacity = Math.min(l.targetOpacity, l.opacity + 0.025);
+                    }
+
+                    // Occasional warm sparks trailing user-released lanterns
+                    if (l.isUserReleased) {
+                        l.sparkTimer++;
+                        if (l.sparkTimer % 6 === 0) {
+                            spawnSpark(l.x, l.y + 8 * l.scale);
+                        }
+                    }
+
+                    drawLantern(l, frameTime);
+
+                    if (l.y < -60) {
+                        if (l.isUserReleased) {
+                            lanterns.splice(i, 1);
+                        } else {
+                            l.y = height * 0.88 + Math.random() * 40;
+                            l.x = Math.random() * width;
+                        }
+                    }
+                }
+
+                // Update & draw sparks
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const sp = sparks[i];
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.life -= sp.decay;
+                    if (sp.life <= 0) {
+                        sparks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 215, 130, ${sp.life * 0.9})`;
+                    ctx.fill();
+                }
+
+                // Floating wish text above newly launched lanterns
+                for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                    const ft = floatingTexts[i];
+                    ft.y += ft.vy;
+                    ft.life -= 0.008;
+                    if (ft.life <= 0) {
+                        floatingTexts.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.font = 'italic 20px "Cormorant Garamond", Georgia, serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = `rgba(255, 232, 180, ${ft.life})`;
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+                    ctx.shadowBlur = 10;
+                    ctx.fillText(ft.text, ft.x, ft.y);
+                    ctx.restore();
+                }
+
+                drawHillsAndLawn(frameTime);
+                drawFireflies(frameTime);
+
+                requestAnimationFrame(animate);
+            }
+
+            /* -------------------------------------------------------------
+             * 5. GENTLE WEB AUDIO API AMBIENT SOUNDSCAPE (MUTED BY DEFAULT)
+             * ------------------------------------------------------------- */
+            let audioCtx = null;
+            let masterGain = null;
+            let isAudioOn = false;
+
+            const audioToggle = document.getElementById('audioToggle');
+            const iconMuted = document.getElementById('iconMuted');
+            const iconSound = document.getElementById('iconSound');
+            const audioLabel = document.getElementById('audioLabel');
+
+            function initAudio() {
+                if (audioCtx) return;
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.001;
+                masterGain.connect(audioCtx.destination);
+
+                // Warm serene chord pad (Fmaj7 - very soft & soothing)
+                const freqs = [174.61, 220.0, 261.63, 329.63];
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    const filter = audioCtx.createBiquadFilter();
+
+                    osc.type = 'sine';
+                    osc.frequency.value = f;
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 500;
+                    g.gain.value = 0.045 / (idx + 1);
+
+                    osc.connect(filter);
+                    filter.connect(g);
+                    g.connect(masterGain);
+                    osc.start();
+                });
+            }
+
+            function playSoftChime() {
+                if (!audioCtx || !isAudioOn) return;
+                const now = audioCtx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 880.0];
+                const freq = notes[Math.floor(Math.random() * notes.length)];
+
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                g.gain.setValueAtTime(0.001, now);
+                g.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+                osc.connect(g);
+                g.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 2.5);
+            }
+
+            audioToggle.addEventListener('click', () => {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                isAudioOn = !isAudioOn;
+                const now = audioCtx.currentTime;
+                if (isAudioOn) {
+                    masterGain.gain.cancelScheduledValues(now);
+                    masterGain.gain.setValueAtTime(Math.max(0.001, masterGain.gain.value), now);
+                    masterGain.gain.exponentialRampToValueAtTime(0.45, now + 1.2);
+                    iconMuted.classList.add('hidden');
+                    iconSound.classList.remove('hidden');
+                    audioLabel.textContent = 'Sound On';
+                    audioToggle.classList.add('audio-active');
+                } else {
+                    masterGain.gain.cancelScheduledValues(now);
+                    masterGain.gain.setValueAtTime(Math.max(0.001, masterGain.gain.value), now);
+                    masterGain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+                    iconMuted.classList.remove('hidden');
+                    iconSound.classList.add('hidden');
+                    audioLabel.textContent = 'Sound Off';
+                    audioToggle.classList.remove('audio-active');
+                }
+            });
+
+            /* -------------------------------------------------------------
+             * 6. INTERACTIONS & SCROLL REVEAL
+             * ------------------------------------------------------------- */
+            canvas.addEventListener('click', (e) => {
+                launchUserLantern(e.clientX);
+            });
+
+            document.getElementById('releaseLanternBtn').addEventListener('click', () => {
+                launchUserLantern();
+            });
+
+            document.getElementById('letterLanternBtn').addEventListener('click', () => {
+                launchUserLantern();
+            });
+
+            // IntersectionObserver for smooth scroll reveal of the letter
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+            /* -------------------------------------------------------------
+             * 7. INITIALIZE
+             * ------------------------------------------------------------- */
+            window.addEventListener('load', () => {
+                resize();
+                initStars();
+                initBalloons();
+                initLanterns();
+                initFireflies();
+                animate();
+            });
+        })();
+    </script>
+</body>
+</html>
